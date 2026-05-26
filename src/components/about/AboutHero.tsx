@@ -5,7 +5,7 @@ export default function AboutHero() {
   style={{
     minHeight: "80vh",
   backgroundImage:
-  "linear-gradient(rgba(0,0,0,0.60), rgba(0,0,0,0.60)), url('/images/about-hero.jpg')",
+  "linear-gradient(rgba(0,0,0,0.60), rgba(0,0,0,0.60)), url('/images/about-hero.webp')",
     backgroundSize: "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",

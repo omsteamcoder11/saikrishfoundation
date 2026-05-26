@@ -39,7 +39,7 @@ export default function AboutMission() {
             }}
           >
             <Image
-              src="/images/mission.jpg"
+              src="/images/mission.webp"
               alt="Sai Krish Foundation Mission"
               fill
               style={{ objectFit: "cover" }}

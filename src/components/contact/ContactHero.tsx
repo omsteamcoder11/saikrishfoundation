@@ -4,7 +4,7 @@ export default function ContactHero() {
       style={{
         minHeight: "80vh",
         backgroundImage:
-          "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('/images/contact-hero.jpg')",
+          "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('/images/contact-hero.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

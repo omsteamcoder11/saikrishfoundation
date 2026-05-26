@@ -6,7 +6,7 @@ export default function DonateHero() {
       style={{
         minHeight: "90vh",
         backgroundImage:
-          "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('/images/donate-hero.jpg')",
+          "linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('/images/donate-hero.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

@@ -6,12 +6,9 @@ export default function DonateSection() {
   };
 
   const handleDonate = () => {
-    const donateSection = document.getElementById("donate");
-    if (donateSection) {
-      donateSection.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.location.href = "/#donate";
-    }
+    const phone = "917092653252";
+    const message = encodeURIComponent("Hello Sai Krish Foundation, I would like to donate. Please guide me.");
+    window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
   };
 
   return (

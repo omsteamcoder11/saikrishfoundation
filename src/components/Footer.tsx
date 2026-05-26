@@ -14,7 +14,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <div className="relative shrink-0" style={{ width: 50, height: 50 }}>
                 <Image
-                  src="/images/logo.png"
+                  src="/images/logo.webp"
                   alt="Sai Krish Foundation"
                   fill
                   sizes="50px"

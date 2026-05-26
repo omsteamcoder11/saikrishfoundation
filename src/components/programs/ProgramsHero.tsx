@@ -4,7 +4,7 @@ export default function ProgramsHero() {
       style={{
         minHeight: "80vh",
         backgroundImage:
-          "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('/images/programs-hero.jpg')",
+          "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('/images/programs-hero.webp')",
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

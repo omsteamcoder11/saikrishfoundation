@@ -1,15 +1,13 @@
 "use client";
 
 const galleryItems = [
-  { src: "/images/gallery1.jpg", alt: "Free Library Program" },
-  { src: "/images/gallery2.jpg", alt: "Women Welfare Event" },
-  { src: "/images/gallery3.jpg", alt: "Free Medical Camp" },
-  { src: "/images/gallery4.jpg", alt: "Women Sports Academy" },
-  { src: "/images/gallery5.jpg", alt: "Organic Agriculture" },
-  { src: "/images/gallery6.jpg", alt: "Community Outreach" },
-  { src: "/images/gallery7.jpg", alt: "Education Initiative" },
-  { src: "/images/gallery8.jpg", alt: "Health Awareness" },
-  { src: "/images/gallery9.jpg", alt: "Sports Training" },
+  { src: "/images/gallery1.webp", alt: "Free Library Program", rotate: "-90deg" },
+  { src: "/images/gallery2.webp", alt: "Women Welfare Event", rotate: "-90deg" },
+  { src: "/images/gallery3.webp", alt: "Free Medical Camp", rotate: "-90deg" },
+  { src: "/images/gallery4.webp", alt: "Women Sports Academy", rotate: "-90deg" },
+  { src: "/images/gallery5.webp", alt: "Organic Agriculture", rotate: "-90deg" },
+  { src: "/images/gallery7.webp", alt: "Community Outreach", rotate: "-90deg" },
+  { src: "/images/gallery8.webp", alt: "Education Initiative", rotate: "-90deg" },
 ];
 
 export default function GallerySection() {
@@ -77,16 +75,28 @@ export default function GallerySection() {
           cursor: pointer;
         }
 
+        .gallery-img-wrapper {
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          position: relative;
+        }
+
         .gallery-item img {
+          position: absolute;
+          top: 50%;
+          left: 50%;
           width: 100%;
           height: 100%;
           object-fit: cover;
-          transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+          object-position: center;
           display: block;
+          transform-origin: center center;
+          transition: filter 0.35s ease;
         }
 
         .gallery-item:hover img {
-          transform: scale(1.07);
+          filter: brightness(0.85);
         }
 
         .gallery-overlay {
@@ -102,6 +112,7 @@ export default function GallerySection() {
           display: flex;
           align-items: flex-end;
           padding: 16px;
+          z-index: 2;
         }
 
         .gallery-item:hover .gallery-overlay {
@@ -117,25 +128,39 @@ export default function GallerySection() {
 
         /* Tablet */
         @media (max-width: 900px) {
+          .gallery-section {
+            padding: 60px 14px;
+          }
           .gallery-grid {
             grid-template-columns: repeat(2, 1fr);
             gap: 14px;
+          }
+          .gallery-header {
+            margin-bottom: 40px;
           }
         }
 
         /* Mobile */
         @media (max-width: 500px) {
           .gallery-section {
-            padding: 48px 12px;
+            padding: 40px 10px;
           }
-
           .gallery-header {
-            margin-bottom: 36px;
+            margin-bottom: 28px;
           }
-
           .gallery-grid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 12px;
+          }
+          .gallery-item {
+            aspect-ratio: 16/9;
+            border-radius: 10px;
+          }
+          .gallery-overlay {
+            opacity: 1;
+          }
+          .gallery-eyebrow {
+            font-size: 0.75rem;
           }
         }
       `}</style>
@@ -153,7 +178,16 @@ export default function GallerySection() {
         <div className="gallery-grid">
           {galleryItems.map((item, index) => (
             <div key={index} className="gallery-item">
-              <img src={item.src} alt={item.alt} loading="lazy" />
+              <div className="gallery-img-wrapper">
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  style={{
+                    transform: `translate(-50%, -50%) rotate(${item.rotate})`,
+                  }}
+                />
+              </div>
               <div className="gallery-overlay">
                 <span className="gallery-overlay-text">{item.alt}</span>
               </div>

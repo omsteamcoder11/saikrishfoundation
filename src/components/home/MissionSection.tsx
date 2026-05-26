@@ -39,9 +39,9 @@ export default function MissionSection() {
                 boxShadow: "0 8px 32px rgba(0,0,0,0.12)",
               }}
             >
-              <div className="photo-inner" style={{ width: "100%", height: "100%" }}>
+              <div className="photo-inner" style={{ width: "100%", height: "100%", position: "relative" }}>
                 <Image
-                  src="/images/child3.png"
+                  src="/images/child3.webp"
                   alt="Sai Krish Foundation Mission"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -67,9 +67,9 @@ export default function MissionSection() {
                   boxShadow: "0 4px 16px rgba(0,0,0,0.09)",
                 }}
               >
-                <div className="photo-inner" style={{ width: "100%", height: "100%" }}>
+                <div className="photo-inner" style={{ width: "100%", height: "100%", position: "relative" }}>
                   <Image
-                    src="/images/child1.jpeg"
+                    src="/images/child1.webp"
                     alt="Child Education Initiative"
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
@@ -92,9 +92,9 @@ export default function MissionSection() {
                   boxShadow: "0 4px 16px rgba(0,0,0,0.09)",
                 }}
               >
-                <div className="photo-inner" style={{ width: "100%", height: "100%" }}>
+                <div className="photo-inner" style={{ width: "100%", height: "100%", position: "relative" }}>
                   <Image
-                    src="/images/child2.jpeg"
+                    src="/images/child2.webp"
                     alt="Child Welfare Program"
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"

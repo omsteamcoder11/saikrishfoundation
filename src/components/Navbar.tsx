@@ -51,7 +51,7 @@ export default function Navbar() {
               style={{ width: 100, height: 100 }}
             >
               <Image
-                src="/images/logo.png"
+                src="/images/logo.webp"
                 alt="Sai Krish Foundation"
                 fill
                 sizes="100px"
@@ -70,7 +70,7 @@ export default function Navbar() {
                 className="text-[8px] md:text-[9.5px] lg:text-[10.5px] font-bold uppercase mt-0.5 truncate"
                 style={{ color: "#2e9e3d", letterSpacing: "0.08em" }}
               >
-                NGO &middot; Section & Company
+                NGO &middot; Section 8 Company
               </span>
             </div>
           </Link>
@@ -175,7 +175,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <div className="relative shrink-0" style={{ width: 52, height: 52 }}>
               <Image
-                src="/images/logo.png"
+                src="/images/logo.webp"
                 alt="Logo"
                 fill
                 sizes="52px"
@@ -187,7 +187,7 @@ export default function Navbar() {
                 Sai Krish Foundation
               </p>
               <p className="text-[9px] font-bold uppercase mt-0.5" style={{ color: "#2e9e3d", letterSpacing: "0.06em" }}>
-                NGO &middot; Section & Company
+                NGO &middot; Section 8 Company
               </p>
             </div>
           </div>
