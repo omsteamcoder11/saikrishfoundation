@@ -6,10 +6,11 @@ export default function HeroSection() {
       className="relative min-h-screen flex items-center justify-center text-white text-center px-4"
       style={{
         backgroundImage:
-          "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('/images/hero.png')",
+          "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('/images/hero1.webp')",
         backgroundSize: "cover",
-        backgroundPosition: "center",
+       backgroundPosition: "center 20%", 
         backgroundRepeat: "no-repeat",
+        
       }}
     >
       <div className="w-full max-w-4xl mx-auto flex flex-col items-center gap-6">
