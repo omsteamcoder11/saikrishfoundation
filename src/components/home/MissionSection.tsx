@@ -21,89 +21,32 @@ export default function MissionSection() {
       <section className="w-full py-20 px-6 md:px-12 lg:px-20 max-w-[1440px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
-          {/* Left - Images */}
-          <div className="flex flex-col gap-4">
-
-            {/* Main Image */}
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-              whileHover={{ y: -6 }}
-              style={{
-                borderRadius: "16px",
-                overflow: "hidden",
-                position: "relative",
-                width: "100%",
-                height: "clamp(260px, 30vw, 400px)",
-                boxShadow: "0 8px 32px rgba(0,0,0,0.12)",
-              }}
-            >
-              <div className="photo-inner" style={{ width: "100%", height: "100%", position: "relative" }}>
-                <Image
-                  src="/images/child3.webp"
-                  alt="Sai Krish Foundation Mission"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  style={{ objectFit: "cover" }}
-                  priority
-                />
-              </div>
-            </motion.div>
-
-            {/* Two Child Images */}
-            <div className="grid grid-cols-2 gap-4">
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
-                whileHover={{ y: -5, boxShadow: "0 16px 40px rgba(240,129,19,0.22)" }}
-                style={{
-                  borderRadius: "14px",
-                  overflow: "hidden",
-                  position: "relative",
-                  width: "100%",
-                  height: "clamp(140px, 15vw, 200px)",
-                  boxShadow: "0 4px 16px rgba(0,0,0,0.09)",
-                }}
-              >
-                <div className="photo-inner" style={{ width: "100%", height: "100%", position: "relative" }}>
-                  <Image
-                    src="/images/child1.webp"
-                    alt="Child Education Initiative"
-                    fill
-                    sizes="(max-width: 1024px) 50vw, 25vw"
-                    style={{ objectFit: "cover" }}
-                  />
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.55 }}
-                whileHover={{ y: -5, boxShadow: "0 16px 40px rgba(240,129,19,0.22)" }}
-                style={{
-                  borderRadius: "14px",
-                  overflow: "hidden",
-                  position: "relative",
-                  width: "100%",
-                  height: "clamp(140px, 15vw, 200px)",
-                  boxShadow: "0 4px 16px rgba(0,0,0,0.09)",
-                }}
-              >
-                <div className="photo-inner" style={{ width: "100%", height: "100%", position: "relative" }}>
-                  <Image
-                    src="/images/child2.webp"
-                    alt="Child Welfare Program"
-                    fill
-                    sizes="(max-width: 1024px) 50vw, 25vw"
-                    style={{ objectFit: "cover" }}
-                  />
-                </div>
-              </motion.div>
+          {/* Left - Image */}
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+            whileHover={{ y: -6 }}
+            style={{
+              borderRadius: "16px",
+              overflow: "hidden",
+              position: "relative",
+              width: "100%",
+              height: "clamp(300px, 40vw, 520px)",
+              boxShadow: "0 8px 32px rgba(0,0,0,0.12)",
+            }}
+          >
+            <div className="photo-inner" style={{ width: "100%", height: "100%", position: "relative" }}>
+              <Image
+                src="/images/child3.webp"
+                alt="Sai Krish Foundation Mission"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                style={{ objectFit: "cover" }}
+                priority
+              />
             </div>
-          </div>
+          </motion.div>
 
           {/* Right - Content */}
           <motion.div
