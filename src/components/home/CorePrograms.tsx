@@ -5,6 +5,7 @@ import {
   Trophy,
   Sprout,
 } from "lucide-react";
+import { CSSProperties } from "react";
 
 const programs = [
   {
@@ -111,49 +112,81 @@ export default function CorePrograms() {
           grid-template-columns: repeat(3, 1fr);
           gap: 28px;
           max-width: 1080px;
-          margin: 0 auto 52px;
+          margin: 0 auto;
         }
 
         .fp-card {
           background: #fff;
           border-radius: 24px;
-          padding: 36px 28px 28px;
+          padding: 40px 28px;
           display: flex;
           flex-direction: column;
           align-items: center;
           text-align: center;
-          gap: 14px;
+          gap: 16px;
           box-shadow: 0 8px 32px rgba(0,0,0,0.07);
           transition: transform 0.3s ease, box-shadow 0.3s ease;
           position: relative;
-          border: 1.5px solid #f0f4f8;
+          border: 1px solid #eef1f5;
+          overflow: hidden;
+        }
+
+        .fp-card::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 4px;
+          background: var(--accent-color);
+          opacity: 0.7;
+          transition: opacity 0.3s ease;
         }
 
         .fp-card:hover {
           transform: translateY(-10px);
-          box-shadow: 0 24px 56px rgba(0,0,0,0.11);
+          box-shadow: 0 24px 56px rgba(0,0,0,0.12);
+        }
+
+        .fp-card:hover::before {
+          opacity: 1;
         }
 
         .fp-icon-circle {
-          width: 80px;
-          height: 80px;
+          width: 88px;
+          height: 88px;
           border-radius: 50%;
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 2rem;
-          margin-bottom: 4px;
+          font-size: 2.1rem;
           position: relative;
+          transition: transform 0.35s ease;
+          isolation: isolate;
+        }
+
+        .fp-card:hover .fp-icon-circle {
+          transform: scale(1.08) rotate(-4deg);
+        }
+
+        .fp-icon-circle::before {
+          content: '';
+          position: absolute;
+          inset: -6px;
+          border-radius: 50%;
+          background: conic-gradient(from 0deg, var(--accent-color), transparent 40%, var(--accent-color) 100%);
+          opacity: 0.55;
+          animation: spin 8s linear infinite;
+          z-index: -1;
         }
 
         .fp-icon-circle::after {
           content: '';
           position: absolute;
-          inset: -4px;
+          inset: -1px;
           border-radius: 50%;
-          border: 2px dashed;
-          opacity: 0.3;
-          animation: spin 10s linear infinite;
+          background: #fff;
+          z-index: -1;
         }
 
         @keyframes spin {
@@ -171,7 +204,7 @@ export default function CorePrograms() {
         }
 
         .fp-title {
-          font-size: 1.05rem;
+          font-size: 1.1rem;
           font-weight: 800;
           color: #0a2a4a;
           margin: 0;
@@ -179,59 +212,10 @@ export default function CorePrograms() {
         }
 
         .fp-desc {
-          font-size: 0.88rem;
+          font-size: 0.9rem;
           color: #6b7280;
           line-height: 1.7;
           margin: 0;
-          flex: 1;
-        }
-
-        .fp-btn {
-          margin-top: 8px;
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          font-size: 13px;
-          font-weight: 700;
-          padding: 10px 22px;
-          border-radius: 999px;
-          border: none;
-          cursor: pointer;
-          transition: transform 0.2s ease, opacity 0.2s ease;
-          color: #fff;
-          width: 100%;
-          justify-content: center;
-        }
-
-        .fp-btn:hover {
-          opacity: 0.88;
-          transform: scale(1.03);
-        }
-
-        .fp-view-more {
-          display: flex;
-          justify-content: center;
-        }
-
-        .fp-view-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 10px;
-          font-size: 15px;
-          font-weight: 700;
-          color: #fff;
-          background: linear-gradient(135deg, #116ec7, #2e9e3d);
-          border: none;
-          padding: 14px 40px;
-          border-radius: 999px;
-          cursor: pointer;
-          transition: opacity 0.2s ease, transform 0.2s ease;
-          box-shadow: 0 8px 24px rgba(17,110,199,0.2);
-        }
-
-        .fp-view-btn:hover {
-          opacity: 0.92;
-          transform: translateY(-2px);
         }
 
         /* Tablet */
@@ -252,11 +236,11 @@ export default function CorePrograms() {
             gap: 16px;
           }
           .fp-card {
-            padding: 28px 20px 22px;
+            padding: 32px 22px;
           }
           .fp-icon-circle {
-            width: 68px;
-            height: 68px;
+            width: 72px;
+            height: 72px;
             font-size: 1.7rem;
           }
         }
@@ -274,22 +258,20 @@ export default function CorePrograms() {
         {/* Cards */}
         <div className="fp-grid">
           {programs.map((program) => {
+            const cardStyle = {
+              "--accent-color": program.color,
+            } as CSSProperties;
+
+            const iconStyle = {
+              backgroundColor: program.lightColor,
+              "--accent-color": program.color,
+            } as CSSProperties;
+
             return (
-              <div key={program.title} className="fp-card">
+              <div key={program.title} className="fp-card" style={cardStyle}>
                 {/* Icon Circle */}
-                <div
-                  className="fp-icon-circle"
-                  style={{
-                    backgroundColor: program.lightColor,
-                    borderColor: program.color,
-                  }}
-                >
+                <div className="fp-icon-circle" style={iconStyle}>
                   <span>{program.emoji}</span>
-                  <style>{`
-                    .fp-icon-circle::after {
-                      border-color: ${program.color};
-                    }
-                  `}</style>
                 </div>
 
                 {/* Badge */}
@@ -308,24 +290,9 @@ export default function CorePrograms() {
 
                 {/* Description */}
                 <p className="fp-desc">{program.description}</p>
-
-                {/* Button */}
-                <button
-                  className="fp-btn"
-                  style={{ backgroundColor: program.color }}
-                >
-                  Learn More →
-                </button>
               </div>
             );
           })}
-        </div>
-
-        {/* View More */}
-        <div className="fp-view-more">
-          <button className="fp-view-btn">
-            View More Programs →
-          </button>
         </div>
       </section>
     </>

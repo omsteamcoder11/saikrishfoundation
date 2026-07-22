@@ -177,28 +177,6 @@ export default function GallerySection() {
           transform: translateY(0);
         }
 
-        .gs-btn-wrap {
-          text-align: center;
-          margin-top: 44px;
-        }
-
-        .gs-btn {
-          display: inline-block;
-          background-color: #E65100;
-          color: #fff;
-          font-weight: 700;
-          font-size: 0.95rem;
-          padding: 13px 34px;
-          border-radius: 999px;
-          text-decoration: none;
-          transition: background-color 0.3s ease, transform 0.2s ease;
-        }
-
-        .gs-btn:hover {
-          background-color: #bf360c;
-          transform: scale(1.04);
-        }
-
         /* Lightbox */
         .gs-lightbox {
           position: fixed;
@@ -332,10 +310,6 @@ export default function GallerySection() {
               </div>
             </div>
           ))}
-        </div>
-
-        <div className="gs-btn-wrap">
-          <a href="/gallery" className="gs-btn">View Full Gallery →</a>
         </div>
       </section>
 

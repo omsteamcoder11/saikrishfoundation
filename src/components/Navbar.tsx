@@ -35,36 +35,35 @@ export default function Navbar() {
   return (
     <>
       <header
-        className="sticky top-0 z-50 bg-white transition-shadow duration-300"
+        className="sticky top-0 z-40 bg-white transition-shadow duration-300"
         style={{
           boxShadow: scrolled
             ? "0 2px 16px rgba(0,0,0,0.08)"
             : "0 1px 0 #e5e7eb",
         }}
       >
-        <nav className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-16 flex items-center justify-between h-[72px] md:h-[80px]">
-
+        <nav className="max-w-[1440px] mx-auto px-3 sm:px-8 lg:px-16 flex items-center justify-between h-[72px] sm:h-[80px] md:h-[88px]">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 focus:outline-none">
-            <div className="relative shrink-0" style={{ width: 56, height: 56 }}>
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 shrink min-w-0 focus:outline-none">
+            <div className="relative shrink-0 w-[68px] h-[45px] sm:w-[100px] sm:h-[67px] lg:w-[120px] lg:h-[80px]">
               <Image
                 src="/images/logo.webp"
                 alt="Sai Krish Foundation"
                 fill
-                sizes="56px"
+                sizes="120px"
                 style={{ objectFit: "contain" }}
                 priority
               />
             </div>
-            <div className="flex flex-col leading-tight">
+            <div className="flex flex-col leading-tight min-w-0">
               <span
-                className="font-black text-[13px] sm:text-[15px] lg:text-[17px] uppercase tracking-wide"
+                className="font-black text-[14px] sm:text-[16px] lg:text-[19px] uppercase tracking-wide truncate"
                 style={{ color: "#116ec7" }}
               >
                 Sai Krish Foundation
               </span>
               <span
-                className="text-[8px] sm:text-[9px] font-bold uppercase tracking-widest mt-0.5"
+                className="text-[8px] sm:text-[9px] lg:text-[10px] font-bold uppercase tracking-widest mt-0.5 truncate"
                 style={{ color: "#2e9e3d" }}
               >
                 NGO &middot; Section 8 Company
@@ -73,30 +72,30 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav Links */}
-          <ul className="hidden lg:flex items-center gap-8 xl:gap-10 text-[15px] font-semibold">
+          <ul className="hidden lg:flex items-center gap-2 xl:gap-3 text-[15px] font-semibold">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="relative py-2 block transition-colors duration-200"
+                    className="relative px-4 py-2.5 block rounded-lg transition-all duration-200 hover:bg-blue-50/70 group"
                   >
                     <span
                       className={
                         isActive
                           ? "text-[#116ec7] font-bold"
-                          : "text-gray-500 hover:text-[#116ec7]"
+                          : "text-gray-500 group-hover:text-[#116ec7]"
                       }
                     >
                       {link.label}
                     </span>
-                    {isActive && (
-                      <span
-                        className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full"
-                        style={{ background: "#116ec7" }}
-                      />
-                    )}
+                    <span
+                      className={`absolute bottom-1 left-4 right-4 h-[2px] rounded-full transition-transform duration-300 origin-left ${
+                        isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                      }`}
+                      style={{ background: "#116ec7" }}
+                    />
                   </Link>
                 </li>
               );
@@ -122,9 +121,10 @@ export default function Navbar() {
 
           {/* Mobile Hamburger */}
           <button
-            className="lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-[5px] rounded-lg focus:outline-none"
+            className="lg:hidden w-10 h-10 shrink-0 flex flex-col justify-center items-center gap-[5px] rounded-lg focus:outline-none"
             onClick={() => setMenuOpen((o) => !o)}
             aria-label={menuOpen ? "Close Menu" : "Open Menu"}
+            aria-expanded={menuOpen}
           >
             <span
               className={`block h-[2px] rounded-full transition-all duration-300 origin-center ${
@@ -161,39 +161,32 @@ export default function Navbar() {
         role="dialog"
         aria-modal="true"
         aria-label="Navigation Menu"
-        className={`lg:hidden fixed top-0 right-0 z-40 h-full w-[280px] sm:w-[320px] bg-white flex flex-col transition-transform duration-300 ease-in-out ${
+        className={`lg:hidden fixed top-0 right-0 z-50 h-full w-[280px] sm:w-[320px] bg-white flex flex-col transition-transform duration-300 ease-in-out ${
           menuOpen ? "translate-x-0" : "translate-x-full"
         }`}
         style={{ boxShadow: "-8px 0 32px rgba(0,0,0,0.1)" }}
       >
         {/* Drawer Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
-          <div className="flex items-center gap-2.5">
-            <div className="relative shrink-0" style={{ width: 44, height: 44 }}>
+        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 h-[72px] sm:h-[80px] md:h-[88px]">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="relative shrink-0" style={{ width: 62, height: 41 }}>
               <Image
                 src="/images/logo.webp"
                 alt="Logo"
                 fill
-                sizes="44px"
+                sizes="62px"
                 style={{ objectFit: "contain" }}
               />
             </div>
-            <div>
-              <p className="font-black text-[13px] uppercase tracking-wide" style={{ color: "#116ec7" }}>
+            <div className="min-w-0">
+              <p className="font-black text-[13px] uppercase tracking-wide truncate" style={{ color: "#116ec7" }}>
                 Sai Krish Foundation
               </p>
-              <p className="text-[8px] font-bold uppercase tracking-widest mt-0.5" style={{ color: "#2e9e3d" }}>
+              <p className="text-[8px] font-bold uppercase tracking-widest mt-0.5 truncate" style={{ color: "#2e9e3d" }}>
                 NGO &middot; Section 8 Company
               </p>
             </div>
           </div>
-          <button
-            onClick={() => setMenuOpen(false)}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 transition text-gray-400 text-xl focus:outline-none"
-            aria-label="Close menu"
-          >
-            &times;
-          </button>
         </div>
 
         {/* Drawer Links */}
@@ -205,13 +198,21 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className={`flex items-center px-4 py-3 rounded-xl text-[14px] font-bold transition-all ${
-                    isActive
-                      ? "text-[#116ec7] bg-blue-50"
-                      : "text-gray-600 hover:bg-gray-50 hover:text-[#116ec7]"
-                  }`}
+                  className="relative flex items-center px-4 py-3 rounded-xl text-[14px] font-bold transition-all duration-200 hover:bg-blue-50/70 group overflow-hidden"
                 >
-                  {link.label}
+                  <span
+                    className={`absolute left-0 top-1/2 -translate-y-1/2 w-[3px] rounded-full transition-all duration-300 ${
+                      isActive ? "h-6 opacity-100" : "h-0 opacity-0 group-hover:h-4 group-hover:opacity-100"
+                    }`}
+                    style={{ background: "#116ec7" }}
+                  />
+                  <span
+                    className={`pl-3 ${
+                      isActive ? "text-[#116ec7]" : "text-gray-600 group-hover:text-[#116ec7]"
+                    }`}
+                  >
+                    {link.label}
+                  </span>
                 </Link>
               </li>
             );
